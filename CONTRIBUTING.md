@@ -5,8 +5,7 @@ Thanks for contributing to this project, PRs are always welcome.
 ### Pull requests
 
 This project uses git squash and rebase to merge in PRs. This means when you working on your PR, don't bother trying to get all the commit names perfect.
-Only worry about the commits once your PR is accepted and ready to merge. Once approved, `git squash` all the commits down into a single commit, give it a
-decriptive name, and wait for it to be rebased into the repository by a maintainer. This helps keeps the git tree empty of endless "fix" or "i did a thing" commits.
+Once the PR is ready to merge, a maintainer will squash all your changes into a single commit and merge them with the same message as the title of the PR.
 
 When naming your PR, please prefix it with the what type of content the PR is fixing, and what modules it touches. The prefixes are
 
