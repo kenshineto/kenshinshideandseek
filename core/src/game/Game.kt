@@ -372,10 +372,11 @@ class Game(val plugin: Khs) {
     }
 
     fun stop(reason: WinType) {
-        if (!status.inProgress()) return
-        val uuids = teams.getUUIDs()
+        val uuids: Set<UUID>
 
         synchronized(lock) {
+            if (!status.inProgress()) return
+            uuids = teams.getUUIDs()
             round++
             status = Status.FINISHED
             timer = null

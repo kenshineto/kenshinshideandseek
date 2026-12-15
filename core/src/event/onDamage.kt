@@ -14,7 +14,6 @@ data class DamageEvent(
 private fun eventHasJurisdiction(event: DamageEvent): Boolean {
     val (plugin, player, attacker, _) = event
     val game = plugin.game
-    event.debug()
 
     if (game.teams.contains(player.uuid)) return true
 
@@ -27,6 +26,7 @@ private fun eventHasJurisdiction(event: DamageEvent): Boolean {
 fun onDamage(event: DamageEvent) {
     val (plugin, player, attacker, damage) = event
     val game = plugin.game
+    event.debug()
 
     if (!eventHasJurisdiction(event)) return
 

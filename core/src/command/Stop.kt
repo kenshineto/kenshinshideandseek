@@ -17,7 +17,6 @@ class KhsStop : Command {
             gameInProgress()
         }
 
-        plugin.game.broadcast(plugin.locale.prefix.abort + plugin.locale.game.stop)
         plugin.game.stop(Game.WinType.STOPPED)
     }
 
