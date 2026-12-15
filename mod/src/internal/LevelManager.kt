@@ -12,7 +12,6 @@ import net.minecraft.resources.ResourceKey
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.util.Util
 import net.minecraft.world.level.Level
-import net.minecraft.world.level.biome.BiomeManager
 import net.minecraft.world.level.biome.Biomes
 import net.minecraft.world.level.biome.FixedBiomeSource
 import net.minecraft.world.level.chunk.ChunkGenerator
@@ -68,8 +67,6 @@ class LevelManager(modServer: ModServer) {
                 levelData,
                 ResourceKey.create(Registries.DIMENSION, id),
                 levelStem,
-                false,
-                BiomeManager.obfuscateSeed(seed),
                 ImmutableList.of(),
                 true,
             )

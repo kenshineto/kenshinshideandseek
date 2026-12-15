@@ -128,10 +128,9 @@ class ModServer(val mod: KhsMod) {
         }
     }
 
-    fun dispatchCommand(command: String): Boolean = runCatching {
-        val source = inner.createCommandSourceStack()
-        source.dispatcher().execute(command, source)
-        true
+    fun dispatchCommand(command: String): Boolean {
+        val source = inner.createCommandSourceStack() ?: return false
+        inner.commands.performPrefixedCommand(source, command)
+        return true
     }
-        .getOrElse { false }
 }

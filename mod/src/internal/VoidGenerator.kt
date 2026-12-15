@@ -3,18 +3,17 @@ package cat.freya.khs.mod.internal
 import com.mojang.serialization.MapCodec
 import com.mojang.serialization.codecs.RecordCodecBuilder
 import java.util.concurrent.CompletableFuture
+import java.util.function.BiConsumer
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Holder
 import net.minecraft.server.level.WorldGenRegion
 import net.minecraft.world.level.LevelHeightAccessor
-import net.minecraft.world.level.NoiseColumn
 import net.minecraft.world.level.StructureManager
 import net.minecraft.world.level.biome.Biome
-import net.minecraft.world.level.biome.BiomeManager
 import net.minecraft.world.level.biome.BiomeSource
 import net.minecraft.world.level.chunk.ChunkAccess
 import net.minecraft.world.level.chunk.ChunkGenerator
-import net.minecraft.world.level.levelgen.Heightmap
+import net.minecraft.world.level.levelgen.NoiseColumn
 import net.minecraft.world.level.levelgen.RandomState
 import net.minecraft.world.level.levelgen.blending.Blender
 import net.minecraft.world.level.levelgen.densityfunction.SamplerContext
@@ -44,23 +43,13 @@ class VoidGenerator(biomeSource: BiomeSource) : ChunkGenerator(biomeSource) {
         return -64
     }
 
-    override fun getBaseHeight(
-        x: Int,
-        z: Int,
-        type: Heightmap.Types,
-        heightAccessor: LevelHeightAccessor,
-        randomState: RandomState,
-    ): Int {
-        return heightAccessor.minY
-    }
-
     override fun getBaseColumn(
         x: Int,
         z: Int,
         heightAccessor: LevelHeightAccessor,
         randomState: RandomState,
     ): NoiseColumn {
-        return NoiseColumn(heightAccessor.minY, emptyArray())
+        return NoiseColumn(heightAccessor.minY, heightAccessor.height)
     }
 
     override fun buildTerrain(
@@ -68,7 +57,6 @@ class VoidGenerator(biomeSource: BiomeSource) : ChunkGenerator(biomeSource) {
         blender: Blender,
         randomState: RandomState,
         structureManager: StructureManager,
-        biomeManager: BiomeManager,
         carverBiomeRegion: WorldGenRegion?,
         possibleBiomes: MutableSet<Holder<Biome>>,
     ): CompletableFuture<ChunkAccess> {
@@ -76,7 +64,7 @@ class VoidGenerator(biomeSource: BiomeSource) : ChunkGenerator(biomeSource) {
     }
 
     override fun addDebugScreenInfo(
-        result: MutableList<String>,
+        addFact: BiConsumer<String, String>,
         randomState: RandomState,
         feetPos: BlockPos,
         samplerContext: SamplerContext,

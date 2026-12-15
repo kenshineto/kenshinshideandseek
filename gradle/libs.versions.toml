@@ -4,25 +4,25 @@ alloy = "0.1-SNAPSHOT"
 exposed = "1.+"
 lodestone = "0.3-SNAPSHOT"
 luckperms = "5.+"
-packetevents = "2.13.+"
+packetevents = "2.15.+"
 slf4j = "2.0.+"
 
 # bukkit
-spigot = "26.3-R0.1-SNAPSHOT"
+spigot = "26.4-R0.1-SNAPSHOT"
 xseries = "14.0.+"
 placeholderapi = "2.+"
 bstats = "3.+"
 
 # mod
-minecraft = "26.3"
+minecraft = "26.4"
 
 # fabric
-fabric-api = "0.160.5+26.3"
+fabric-api = "0.169.4+26.4"
 fabric-loader = "0.19.3"
-fabric-loom = "1.18-SNAPSHOT"
+fabric-loom = "1.20-SNAPSHOT"
 
 # neoforge
-neoforge = "26.3.0.6-beta"
+neoforge = "26.4.0.34-beta"
 neoforge-moddev = "2.+"
 
 [libraries]
