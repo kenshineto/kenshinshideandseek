@@ -22,7 +22,15 @@ class Taunt(val game: Game) {
     }
 
     fun update() {
-        if (!game.plugin.config.taunt.enabled || expired) return
+        if (taunted?.let { game.teams.isHider(it) } == false) {
+            // dont let seekers be taunted: issue 87
+            reset()
+            timer = 0UL // choose new hider
+        }
+
+        if (!game.plugin.config.taunt.enabled || expired) {
+            return
+        }
 
         if (timer != 0UL) {
             timer--
