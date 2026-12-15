@@ -35,9 +35,9 @@ The official pages distributing this plugin are:
 
 ## License
 
-This project is licensed under the [GNU AGPLv3](https://www.gnu.org/licenses/agpl-3.0.htm)
+This project is licensed under the [GNU AGPLv3](https://www.gnu.org/licenses/agpl-3.0.html)
 
 This means you MUST for all copies or derivatives of this project:
 - Maintain the AGPLv3 license or later
 - Maintain and provide the copyright notice and attributions
-- Make source code publically available
+- Make source code and all custom modifications publically available including to server players
