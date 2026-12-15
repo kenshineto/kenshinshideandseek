@@ -170,6 +170,7 @@ Part of sub-section `glow`.
 | mapSaveEnabled | Duplicate copes of maps to their own world to protect the original from changes during the game. The plugin will rollback the map save after gameplay. | bool | true |
 | blockedCommands | Commands players are not allowed to run during gameplay. | list | |
 | blockedInteracts | Blocks players are not allowed to interact with during gameplay. | list | |
+| playerGameMode | Set the game mode that players will use. | enum | ADVENTURE |
 
 ## Command hooks
 

@@ -740,7 +740,7 @@ class Game(val plugin: Khs) {
     private fun resetPlayer(player: Player, revealDisguise: Boolean = true) {
         player.setFlying(false)
         player.setAllowedFlight(false)
-        player.setGameMode(Player.GameMode.ADVENTURE)
+        player.setGameMode(plugin.config.playerGameMode)
         player.getInventory().clearAll()
         player.closeInventory()
         player.clearEffects()

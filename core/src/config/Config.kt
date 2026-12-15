@@ -4,6 +4,7 @@ import cat.freya.alloy.annotation.*
 import cat.freya.alloy.db.Driver.DatabaseConfig
 import cat.freya.khs.KhsTypes
 import cat.freya.khs.world.Location
+import cat.freya.khs.world.Player
 import kotlin.UInt
 import kotlin.math.max
 
@@ -321,6 +322,7 @@ data class KhsConfig(
     @Comment("Block these commands for players in a game. Good for blocking communication")
     var blockedCommands: List<String> = listOf("msg", "reply", "me", "kill"),
     @Comment("Don't allow players to interact with these blocks") var blockedInteracts: List<String>,
+    @Comment("Set the game mode that players will use") var playerGameMode: Player.GameMode = Player.GameMode.ADVENTURE,
     @Section("Command Hooks")
     @Comment("Trigger custom commands after game events")
     var commandHooks: CommandHooksConfig = CommandHooksConfig(),
