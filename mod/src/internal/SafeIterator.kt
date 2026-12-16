@@ -10,6 +10,7 @@ class SafeIterator<T>(source: Collection<T>) : Iterator<T> {
 
     @Suppress("UNCHECKED_CAST")
     override fun next(): T {
+        if (!hasNext()) throw NoSuchElementException()
         return values[index++] as T
     }
 }
