@@ -9,7 +9,7 @@ plugins {
 
 group = "cat.freya.khs"
 
-version = "2.4.0-SNAPSHOT"
+version = "2.4.0"
 
 val gitCommitHash: Provider<String> =
     providers
