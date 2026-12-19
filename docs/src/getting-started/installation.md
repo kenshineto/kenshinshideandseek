@@ -29,4 +29,4 @@ Configuration files will be found in `config/khs`.
 
 **Dependencies**
 
-The following mods are required for KHS to function: [PacketEvents](https://modrinth.com/plugin/packetevents), [Fabric Langauge Kotlin](https://modrinth.com/mod/fabric-language-kotlin), [Fabric API](https://modrinth.com/mod/fabric-api/), and [Architectury](https://modrinth.com/mod/architectury-api).
+The following mods are required for KHS to function: [PacketEvents](https://modrinth.com/plugin/packetevents), [Fabric Langauge Kotlin](https://modrinth.com/mod/fabric-language-kotlin), and [Fabric API](https://modrinth.com/mod/fabric-api/).
