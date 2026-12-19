@@ -145,7 +145,7 @@ data class LocaleLobbyConfig(
 
 data class LocaleMapSaveConfig(
     var start: String = "Starting map save",
-    var warning: String = "All commands will be disabled when the save is in progress. Do not turn of the server.",
+    var warning: String = "All commands will be disabled when the save is in progress. Do not turn off the server.",
     var inProgress: String = "Map save is currently in progress! Try again later.",
     var finished: String = "Map save complete",
     @Comment("{1} - the error message")

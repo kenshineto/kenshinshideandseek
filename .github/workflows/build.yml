@@ -18,6 +18,8 @@ jobs:
     steps:
       - name: "SCM"
         uses: "actions/checkout@v7"
+        with:
+          fetch-depth: 0
       - name: "Setup JDK8"
         uses: "actions/setup-java@v6"
         with:

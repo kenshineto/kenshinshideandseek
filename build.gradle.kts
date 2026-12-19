@@ -9,7 +9,7 @@ plugins {
 
 group = "cat.freya.khs"
 
-version = "2.4.0"
+version = "2.4.1-SNAPSHOT"
 
 val gitCommitHash: Provider<String> =
     providers
@@ -20,8 +20,19 @@ val gitCommitHash: Provider<String> =
         .asText
         .map { it.trim() }
 
+val gitCommitNumber: Provider<Int> =
+    providers
+        .exec {
+            commandLine("git", "rev-list", "--count", "HEAD")
+        }
+        .standardOutput
+        .asText
+        .map { it.trim().toInt() }
+
 allprojects {
     apply(plugin = "cat.freya.lodestone")
+
+    val isSnapshot = rootProject.version.toString().endsWith("-SNAPSHOT")
 
     lodestone {
         var jvmVersion =
@@ -45,12 +56,14 @@ allprojects {
             put("java", jvmVersion)
             put("bstatsId", 0)
             put("gitRev", gitCommitHash.get())
+            put("gitRevNum", gitCommitNumber.get())
             put("buildDate", Instant.now().toString())
         }
         // configure shadow but
         // dont apply just yet
         shadow(false) {
-            includeProjectName = true
+            val revNum = if (isSnapshot) "+${gitCommitNumber.get()}" else ""
+            extraVersion = "${revNum}+${project.name}"
             // core
             relocations.add("com.fasterxml.jackson")
             relocations.add("com.zaxxer.hikari")

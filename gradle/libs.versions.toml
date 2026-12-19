@@ -2,7 +2,7 @@
 # core
 alloy = "0.1-SNAPSHOT"
 exposed = "1.+"
-lodestone = "0.3-SNAPSHOT"
+lodestone = "0.4-SNAPSHOT"
 luckperms = "5.+"
 packetevents = "2.15.+"
 slf4j = "2.0.+"

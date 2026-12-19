@@ -25,9 +25,10 @@ class CommandGroup(val plugin: Khs, override val label: String, vararg commands:
 
     private fun messageAbout(player: Player) {
         val version = Version(BuildInfo.version)
+        val revNum = if (version.isSnapshot) "+${BuildInfo.gitRevNum}" else ""
 
         val msg = buildString {
-            appendLine("&b&l${BuildInfo.name} &7(&f${BuildInfo.version}&7)")
+            appendLine("&b&l${BuildInfo.name} &7(&f${BuildInfo.version}${revNum}&7)")
             appendLine("&7Author: &f[${BuildInfo.author}]")
             appendLine("&7Help Command: &b/hs &fhelp")
             if (version.isSnapshot) {
