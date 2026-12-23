@@ -8,7 +8,7 @@ packetevents = "2.15.+"
 slf4j = "2.0.+"
 
 # bukkit
-spigot = "26.4-R0.1-SNAPSHOT"
+spigot = "26.4.1-R0.1-SNAPSHOT"
 xseries = "14.1.+"
 placeholderapi = "2.+"
 bstats = "3.+"
